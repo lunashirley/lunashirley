@@ -1,4 +1,4 @@
-<a href="https://lunashirley.work"><img src="assets/hero.png" width="100%" alt="Luna Shirley, Brno. I bring AI systems into how commercial teams work, so people spend their time where only a person adds value. Now CMO at ABUGO; before, a decade as SaaS CRO; peak €1.25M MRR; worked with 40+ businesses."></a>
+<a href="https://lunashirley.work"><img src="assets/hero.png" width="100%" alt="Luna Shirley, Brno. I bring AI systems into how commercial teams work, so people spend their time where only a person adds value. Now CMO at ABUGO; before, CRO at ROI Hunter; peak €1.25M MRR; worked with 40+ businesses."></a>
 
 Hi, I'm Luna. I build the tools I wish my team already had. If a task doesn't benefit from unique human input, it probably shouldn't rely on a person, right? So I look to automate what makes sense, surface what matters, and keep people focused on where they add real unique human value.
 
