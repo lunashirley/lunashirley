@@ -1,23 +1,35 @@
-<img src="banner.svg" alt="Luna Shirley: CMO and former SaaS CRO who builds small tools that bring Claude to wherever the work happens" width="100%">
+<img src="assets/hero.svg" width="100%" alt="Luna Shirley. CMO at ABUGO, former SaaS CRO, Brno. I bring AI systems into how commercial teams work, so people spend their time where only a person adds value.">
 
-Hi, I'm Luna. I'm CMO at [ABUGO](https://github.com/abugodev), a product-led SaaS group, and a former CRO: about a decade of growing Series A and B SaaS businesses, up to €1.25M MRR, sustainably. Czech, based in Brno, with three years in Fukuoka behind me.
+Hi, I'm Luna. I build the tools I wish my team already had. If a task doesn't benefit from unique human input, it probably shouldn't rely on a person, right? So I look to automate what makes sense, surface what matters, and keep people focused on where they add real unique human value.
 
-In my own time I build tools so Claude sits where the work already is. They run on your own Claude plan, need no API key, and are MIT-licensed.
+Today that's PLG marketing across Reservio, Smartsupp, Survio and Tanganica at [ABUGO](https://github.com/abugodev). Before that, a decade on the revenue side of Series A and B SaaS.
 
-### Things I've made
+## How I build
 
-**[Glance](https://github.com/lunashirley/glance)**: right-drag over any part of a web page to ask Claude about it. Explain it, fill in a form with Undo, copy a table, or send a note to Claude Code. Chrome and Edge.
+<img src="assets/principles.svg" width="100%" alt="Four principles. Scripts compute, models interpret: no number comes from a model's head. People press send: anything that goes out in my name waits for me. Verification in layers: every system rests on independent checks. Loops that learn: every mistake becomes a lesson the agents read before their next run.">
 
-<a href="https://github.com/lunashirley/glance"><img src="https://github.com/lunashirley/glance/raw/main/docs/media/demo.gif" width="640" alt="Glance demo: right-dragging over a client form, typing one sentence, six fields filling in, then Undo clearing them"></a>
+## Running at work
 
-**[cli-mate](https://github.com/lunashirley/cli-mate)**: a pixel-art office beside your Claude Code chat. Your crew and subagents work at their desks while a plain-language log tells you what is happening.
+<img src="assets/systems.svg" width="100%" alt="Six systems. At ABUGO: an audited reporting pipeline, a self-improving build loop, marketing ops copilots, and channel and market monitoring. At ROI Hunter: a negotiation support agent and a MEDDIC assessor.">
 
-<a href="https://github.com/lunashirley/cli-mate"><img src="https://github.com/lunashirley/cli-mate/raw/main/docs/demo.gif" width="400" alt="cli-mate demo: pixel-art crew members coding, searching and running tests in a small office"></a>
+## Open source
 
-**[Rodokmen Matrika](https://github.com/lunashirley/rodokmen-matrika)**: a Claude Code skill that reads Czech parish registers with you and turns your family tree into a private family website. It builds on [Jindřich Šaršon's Rodokmen skill](https://github.com/sarsonj/rodokmen-skill).
+The parts I can share. All run on your own Claude plan with no API key, and all are MIT-licensed.
 
-### Say hi
+<p>
+<a href="https://github.com/lunashirley/glance"><img src="assets/tool-glance.svg" width="32%" alt="Glance: right-drag over any part of a web page to ask Claude about it. Chrome and Edge extension."></a>
+<a href="https://github.com/lunashirley/cli-mate"><img src="assets/tool-cli-mate.svg" width="32%" alt="cli-mate: a pixel-art office beside your Claude Code chat. Claude Code plugin."></a>
+<a href="https://github.com/lunashirley/rodokmen-matrika"><img src="assets/tool-rodokmen-matrika.svg" width="32%" alt="Rodokmen Matrika: a family tree from Czech parish registers. Claude Code skill, in Czech."></a>
+</p>
 
-My thinking on growth, and the agents I run at work, live on [lunashirley.work](https://lunashirley.work), which also has an MCP server your AI assistant can ask for the long version. I'm on [LinkedIn](https://www.linkedin.com/in/lunamayshirley/) too.
+## Talk to the long version
 
-Issues and ideas on any of the tools are very welcome :))
+This profile is the short one. Connect your AI to my MCP server and ask how I'd approach your growth problem, or tell it to argue with me :)
+
+```
+claude mcp add --transport http luna-shirley https://mcp.lunashirley.work/mcp
+```
+
+Then try asking: *What would Luna say about this plan?* · *How does she run her AI agents?*
+
+[lunashirley.work](https://lunashirley.work) · [LinkedIn](https://www.linkedin.com/in/lunamayshirley/)
