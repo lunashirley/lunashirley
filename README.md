@@ -16,12 +16,11 @@ Mostly private, so here is what each one solves and what it changed.
 
 ## Open source
 
-The parts I can share. All run on your own Claude plan with no API key, and all are MIT-licensed.
+The parts I can share. Both run on your own Claude plan with no API key, and both are MIT-licensed.
 
 <p>
-<a href="https://github.com/lunashirley/glance"><img src="assets/tool-glance.png" width="32%" alt="Glance: right-drag over any part of a web page to ask Claude about it. Chrome and Edge extension."></a>
-<a href="https://github.com/lunashirley/cli-mate"><img src="assets/tool-cli-mate.png" width="32%" alt="cli-mate: a pixel-art office beside your Claude Code chat. Claude Code plugin."></a>
-<a href="https://github.com/lunashirley/rodokmen-matrika"><img src="assets/tool-rodokmen-matrika.png" width="32%" alt="Rodokmen Matrika: a family tree from Czech parish registers. Claude Code skill, in Czech."></a>
+<a href="https://github.com/lunashirley/glance"><img src="assets/tool-glance.png" width="49%" alt="Glance: right-drag over any part of a web page to ask Claude about it. Chrome and Edge extension."></a>
+<a href="https://github.com/lunashirley/cli-mate"><img src="assets/tool-cli-mate.png" width="49%" alt="cli-mate: a pixel-art office beside your Claude Code chat. Claude Code plugin."></a>
 </p>
 
 ## Talk to the long version
