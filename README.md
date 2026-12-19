@@ -6,7 +6,7 @@ Today that's PLG marketing across Reservio, Smartsupp, Survio and Tanganica at [
 
 ## How I build
 
-<img src="assets/principles.png" width="100%" alt="Four principles. Scripts compute, models interpret: no number comes from a model's head. People press send: anything that goes out in my name waits for me. Verification in layers: every system rests on independent checks. Loops that learn: every mistake becomes a lesson the agents read before their next run.">
+<img src="assets/principles.png" width="100%" alt="Four principles. Scripts compute, models interpret: no number comes from a model's head. Meaningful gates: work that needs judgment or spends money starts with a human review, until the agents keep getting it right. Verification in layers: every system rests on independent checks. Loops that learn: every mistake becomes a lesson the agents read before their next run.">
 
 ## Things I've built
 
