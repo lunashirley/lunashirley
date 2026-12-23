@@ -1,4 +1,4 @@
-<a href="https://lunashirley.work"><img src="assets/hero.png" width="100%" alt="Luna Shirley, Brno. I bring AI systems into how commercial teams work, so people spend their time where only a person adds value. Now CMO at ABUGO; before, CRO at ROI Hunter; peak €1.25M MRR; worked with 40+ businesses."></a>
+<a href="https://lunashirley.work"><picture><source media="(max-width: 600px)" srcset="assets/hero-m.svg"><img src="assets/hero.svg" width="100%" alt="Luna Shirley, Brno. I bring AI systems into how commercial teams work, so people spend their time where only a person adds value. Now CMO at ABUGO; before, CRO at ROI Hunter; peak €1.25M MRR; worked with 40+ businesses."></picture></a>
 
 Hi, I'm Luna. I build the tools I wish my team already had. If a task doesn't benefit from unique human input, it probably shouldn't rely on a person, right? So I look to automate what makes sense, surface what matters, and keep people focused on where they add real unique human value.
 
@@ -6,21 +6,21 @@ Today that's PLG marketing across Reservio, Smartsupp, Survio and Tanganica at [
 
 ## How I build
 
-<img src="assets/principles.png" width="100%" alt="Four principles. Scripts compute, models interpret: no number comes from a model's head. Meaningful gates: work that needs judgment or spends money starts with a human review, until the agents keep getting it right. Verification in layers: every system rests on independent checks. Loops that learn: every mistake becomes a lesson the agents read before their next run.">
+<picture><source media="(max-width: 600px)" srcset="assets/principles-m.svg"><img src="assets/principles.svg" width="100%" alt="Four principles. Scripts compute, models interpret: no number comes from a model's head. Meaningful gates: work that needs judgment or spends money starts with a human review, until the agents keep getting it right. Verification in layers: every system rests on independent checks. Loops that learn: every mistake becomes a lesson the agents read before their next run."></picture>
 
 ## Things I've built
 
 Mostly private, so here is what each one solves and what it changed.
 
-<img src="assets/built.png" width="100%" alt="Six projects. Brand-safe localization at ABUGO: any marketer translates a page with the brand's glossary and tone, checked by fixed rules in code. Channel Watch: a daily check of six ad and analytics sources for four brands. Competitor Watch: a weekly record of what competitors really changed. Eng Radar: early warning of engineering work marketing must know about. Ticketflow, in pre-pilot: Jira updates drafted from evidence behind a gate in code. Second brain: Claude sessions distilled nightly into a searchable knowledge base. Earlier at ROI Hunter: a negotiation sparring partner and a MEDDIC assessor.">
+<picture><source media="(max-width: 600px)" srcset="assets/built-m.svg"><img src="assets/built.svg" width="100%" alt="Six projects. Brand-safe localization at ABUGO: any marketer translates a page with the brand's glossary and tone, checked by fixed rules in code. Channel Watch: a daily check of six ad and analytics sources for four brands. Competitor Watch: a weekly record of what competitors really changed. Eng Radar: early warning of engineering work marketing must know about. Ticketflow, in pre-pilot: Jira updates drafted from evidence behind a gate in code. Second brain: Claude sessions distilled nightly into a searchable knowledge base. Earlier at ROI Hunter: a negotiation sparring partner and a MEDDIC assessor."></picture>
 
 ## Open source
 
 The parts I can share. Both run on your own Claude plan with no API key, and both are MIT-licensed.
 
 <p>
-<a href="https://github.com/lunashirley/glance"><img src="assets/tool-glance.png" width="49%" alt="Glance: right-drag over any part of a web page to ask Claude about it. Chrome and Edge extension."></a>
-<a href="https://github.com/lunashirley/cli-mate"><img src="assets/tool-cli-mate.png" width="49%" alt="cli-mate: a pixel-art office beside your Claude Code chat. Claude Code plugin."></a>
+<a href="https://github.com/lunashirley/glance"><img src="assets/tool-glance.svg" width="412" alt="Glance: right-drag over any part of a web page to ask Claude about it. Chrome and Edge extension."></a>
+<a href="https://github.com/lunashirley/cli-mate"><img src="assets/tool-cli-mate.svg" width="412" alt="cli-mate: a pixel-art office beside your Claude Code chat. Claude Code plugin."></a>
 </p>
 
 ## Talk to the long version
