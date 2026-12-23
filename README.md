@@ -12,7 +12,7 @@ Today that's PLG marketing across Reservio, Smartsupp, Survio and Tanganica at [
 
 Mostly private, so here is what each one solves and what it changed.
 
-<picture><source media="(max-width: 600px)" srcset="assets/built-m.svg"><img src="assets/built.svg" width="100%" alt="Six projects. Brand-safe localization at ABUGO: any marketer translates a page with the brand's glossary and tone, checked by fixed rules in code. Channel Watch: a daily check of six ad and analytics sources for four brands. Competitor Watch: a weekly record of what competitors really changed. Eng Radar: early warning of engineering work marketing must know about. Ticketflow: Jira updates drafted from evidence behind a gate in code. Abugrow: reads Google Ads by script and drafts the exact change, and a person approves or declines it. Earlier at ROI Hunter: a negotiation sparring partner and a MEDDIC assessor."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/built-m.svg"><img src="assets/built.svg" width="100%" alt="Six projects. Brand-safe localization at ABUGO: any marketer translates a page with the brand's glossary and tone, checked by fixed rules in code. Channel Watch: a daily check of six ad and analytics sources for four brands. Competitor Watch: a weekly record of what competitors really changed. Eng Radar: early warning of engineering work marketing must know about. Ticketflow: Jira updates drafted from evidence behind a gate in code. Abugrow: one growth engine for marketing, starting with ads, where AI drafts the exact change, code checks every figure and a person decides. Earlier at ROI Hunter: a negotiation sparring partner and a MEDDIC assessor."></picture>
 
 ## Open source
 

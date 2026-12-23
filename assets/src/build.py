@@ -445,7 +445,7 @@ BUILT = [
     ("Competitor Watch", "ABUGO", "Snapshots competitors’ pages every week. A script finds what really changed, and Claude explains only what matters for our brand, with the source linked.", "One dated, checkable record instead of “did you see their pricing?” threads.", b_diff),
     ("Eng Radar", "ABUGO", "Reads the engineering board every week for anything marketing must know before it ships, and asks the PM at most three questions.", "Lead time for launches. “No conversation needed this week” replaces status meetings about nothing.", b_radar),
     ("Ticketflow", "ABUGO", "Drafts Jira updates and handovers from the evidence work leaves. A gate in code decides what may be posted, never the text it reads.", "A tracker that tells the truth without anyone doing the admin.", b_ticket),
-    ("Abugrow", "ABUGO", "Reads our Google Ads by script and drafts the exact change, with its cost and its reason. A person approves or declines it, and every figure comes from code.", "The advice arrives ready to approve, so it doesn’t end up in one more report.", b_grow)]
+    ("Abugrow", "ABUGO", "One growth engine for our marketing, starting with ads. AI drafts the exact change, code checks every figure and a person decides. Every no becomes a test for the next draft.", "Built to run on its own one day, but only where it has earned it.", b_grow)]
 EARLIER = "Earlier, at ROI Hunter: a negotiation sparring partner in Slack for live deals, and a MEDDIC assessor that flags qualification gaps from CRM data before deals stall."
 
 
