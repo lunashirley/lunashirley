@@ -200,7 +200,7 @@ def hero(name, w, m, h1, h1_size, h1_lh, sub, sub_size, sub_lh, cols, stat, turn
     p.css.append(f"@keyframes plot{{from{{stroke-dashoffset:{length:.0f}}}}}")
     p.add(f'<path d="M{turn} {base}H{w - m}" stroke="{GOLD}" stroke-dasharray="3 7" opacity=".45" class="{p.once("fade", 1, 1.4)}"/>')
     for x, bh in bars:
-        if x >= 640 and (x // 16) % 2:
+        if x >= 640 and (w > 600 or (x // 16) % 2):
             bh *= (base - top) / (330 if w > 600 else 190)
             p.add(rect(round(fx(x), 1), round(base - bh, 1), 2, round(bh, 1), GOLD,
                        f'opacity=".34" class="f u {p.once("up", .5, round(1 + (fx(x) - m) / (w - 2 * m) * 1.7, 2))}"'))
@@ -567,8 +567,8 @@ def card(name, title, body, kind, scene):
 
 
 if __name__ == "__main__":
-    hero("hero", 880, 48, ["I bring AI systems into how", "commercial teams work."], 50, 54,
-         [("So people spend their time where", "only a person adds value.")], 20, 28, 4, (12, 17), 628, 52, 62)
+    hero("hero", 880, 48, ["I bring AI systems into how", "commercial teams work."], 42, 46,
+         [("So people spend their time where", "only a person adds value.")], 18, 26, 4, (12, 17), 470, 56, 64)
     hero("hero-m", 440, 28, ["I bring AI systems", "into how commercial", "teams work."], 39, 45,
          [("So people spend their time where", ""), ("", "only a person adds value.")], 21, 29, 2, (13, 18), 60, 318, 146)
     principles("principles", 880, 44, 2, 22.5, 15, 22.5)
