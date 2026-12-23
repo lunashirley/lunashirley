@@ -425,18 +425,21 @@ def b_ticket(p, t):
 
 
 def b_grow(p, t):
-    """A change is approved, and then something grows out of it."""
-    ok = p.cycle((t, ON), (t + .1, OFF), (t + .5, OFF), (t + .7, ON))
+    """Separate modules join, one after another, and one plant grows out of all of them."""
+    out = [stroke("M29 38H77", DIM, 1.4)]
+    for i in range(5):
+        a = t + .2 + i * .14
+        lit = p.cycle((t, f"fill:{GOLD_L}"), (t + .15, f"fill:{DIM}"), (a, f"fill:{DIM}"), (a + .15, f"fill:{GOLD_L}"))
+        out.append(rect(25 + i * 12, 34, 8, 8, GOLD_L, f'class="{lit}"'))
     stem = p.cycle((t, "transform:none;opacity:1"), (t + .15, "transform:none;opacity:0"), (t + .2, "transform:scaleY(0);opacity:0"),
-                   (t + .8, "transform:scaleY(0);opacity:1"), (t + 1.7, "transform:none;opacity:1"))
-    out = [stroke("M34 31H72V43H34Z", MUTED), rect(39, 36, 13, 2, DIM), g(ok, tick(58, 37, GOLD_L, 1.7)),
-           stroke("M53 31C53 22 52 14 54 7", GOLD, 2, f'class="f u {stem}"')]
+                   (t + .95, "transform:scaleY(0);opacity:1"), (t + 1.7, "transform:none;opacity:1"))
+    out.append(stroke("M53 33C53 22 52 14 54 7", GOLD, 2, f'class="f u {stem}"'))
     for d, a, side in (("M53 24C45 25 40 21 39 14C47 13 52 17 53 24Z", 1.2, "100% 100%"), ("M53 18C61 19 66 15 67 8C59 7 54 11 53 18Z", 1.5, "0 100%"),
                        ("M54 8C50 5 50 1 53 -2C57 1 57 5 54 8Z", 1.8, "50% 100%")):
         leaf = p.cycle((t, "transform:none;opacity:1"), (t + .15, "transform:none;opacity:0"), (t + .2, "transform:scale(0);opacity:0"),
                        (t + a, "transform:scale(0);opacity:1"), (t + a + .35, "transform:scale(1.12);opacity:1"), (t + a + .55, "transform:none;opacity:1"))
         out.append(f'<path d="{d}" fill="{GOLD_L}" class="f {leaf}" style="transform-origin:{side}"/>')
-    return out
+    return [at(-4, 0, *out)]
 
 
 BUILT = [
@@ -445,7 +448,7 @@ BUILT = [
     ("Competitor Watch", "ABUGO", "Snapshots competitors’ pages every week. A script finds what really changed, and Claude explains only what matters for our brand, with the source linked.", "One dated, checkable record instead of “did you see their pricing?” threads.", b_diff),
     ("Eng Radar", "ABUGO", "Reads the engineering board every week for anything marketing must know before it ships, and asks the PM at most three questions.", "Lead time for launches. “No conversation needed this week” replaces status meetings about nothing.", b_radar),
     ("Ticketflow", "ABUGO", "Drafts Jira updates and handovers from the evidence work leaves. A gate in code decides what may be posted, never the text it reads.", "A tracker that tells the truth without anyone doing the admin.", b_ticket),
-    ("Abugrow", "ABUGO", "One growth engine for our marketing, starting with ads. AI drafts the exact change, code checks every figure and a person decides. Every no becomes a test for the next draft.", "Built to run on its own one day, but only where it has earned it.", b_grow)]
+    ("Abugrow", "ABUGO", "One growth engine to automate our marketing. Ads, landing pages, content, translations and newsletters become modules of one system, sharing the same data, rules and lessons.", "So the routine can run itself, and people step in where only they add value.", b_grow)]
 EARLIER = "Earlier, at ROI Hunter: a negotiation sparring partner in Slack for live deals, and a MEDDIC assessor that flags qualification gaps from CRM data before deals stall."
 
 
