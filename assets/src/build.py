@@ -200,7 +200,7 @@ def hero(name, w, m, h1, h1_size, h1_lh, sub, sub_size, sub_lh, cols, stat, turn
     p.css.append(f"@keyframes plot{{from{{stroke-dashoffset:{length:.0f}}}}}")
     p.add(f'<path d="M{turn} {base}H{w - m}" stroke="{GOLD}" stroke-dasharray="3 7" opacity=".45" class="{p.once("fade", 1, 1.4)}"/>')
     for x, bh in bars:
-        if x >= 640 and (w > 600 or (x // 16) % 2):
+        if x >= 640 and (x // 16) % 2:
             bh *= (base - top) / (330 if w > 600 else 190)
             p.add(rect(round(fx(x), 1), round(base - bh, 1), 2, round(bh, 1), GOLD,
                        f'opacity=".34" class="f u {p.once("up", .5, round(1 + (fx(x) - m) / (w - 2 * m) * 1.7, 2))}"'))
@@ -424,16 +424,18 @@ def b_ticket(p, t):
             g(go, stroke("M48 12H74V32H48Z", MUTED), rect(52, 17, 10, 2, DIM), g(ok, tick(58, 25, GOLD_L, 1.7)))]
 
 
-def b_brain(p, t):
-    n = [(30, 34), (42, 17), (55, 32), (66, 13), (72, 38)]
-    out = [stroke(f"M{n[a][0]} {n[a][1]}L{n[b][0]} {n[b][1]}", DIM, 1.2) for a, b in ((0, 1), (1, 2), (1, 3), (2, 3), (2, 4), (0, 2))]
-    moon = p.cycle((t, "opacity:.5"), (t + .3, ON), (t + 2.6, ON), (t + 3, "opacity:.5"))
-    out.append(f'<path d="M14 4a9 9 0 1 0 8.5 12.2A7.4 7.4 0 0 1 14 4z" fill="{GOLD}" class="{moon}"/>')
-    for i, (x, y) in enumerate(n):
-        a = t + .4 + i * .32
-        c = p.cycle((a, f"fill:{DIM};transform:none"), (a + .15, f"fill:{PAPER};transform:scale(1.5)"), (a + .5, f"fill:{GOLD_L};transform:none"),
-                    (t + 2.6, f"fill:{GOLD_L};transform:none"), (t + 3, f"fill:{DIM};transform:none"))
-        out.append(dot(x, y, 3.4, GOLD_L, f'class="f c {c}"'))
+def b_grow(p, t):
+    """A change is approved, and then something grows out of it."""
+    ok = p.cycle((t, ON), (t + .1, OFF), (t + .5, OFF), (t + .7, ON))
+    stem = p.cycle((t, "transform:none;opacity:1"), (t + .15, "transform:none;opacity:0"), (t + .2, "transform:scaleY(0);opacity:0"),
+                   (t + .8, "transform:scaleY(0);opacity:1"), (t + 1.7, "transform:none;opacity:1"))
+    out = [stroke("M34 31H72V43H34Z", MUTED), rect(39, 36, 13, 2, DIM), g(ok, tick(58, 37, GOLD_L, 1.7)),
+           stroke("M53 31C53 22 52 14 54 7", GOLD, 2, f'class="f u {stem}"')]
+    for d, a, side in (("M53 24C45 25 40 21 39 14C47 13 52 17 53 24Z", 1.2, "100% 100%"), ("M53 18C61 19 66 15 67 8C59 7 54 11 53 18Z", 1.5, "0 100%"),
+                       ("M54 8C50 5 50 1 53 -2C57 1 57 5 54 8Z", 1.8, "50% 100%")):
+        leaf = p.cycle((t, "transform:none;opacity:1"), (t + .15, "transform:none;opacity:0"), (t + .2, "transform:scale(0);opacity:0"),
+                       (t + a, "transform:scale(0);opacity:1"), (t + a + .35, "transform:scale(1.12);opacity:1"), (t + a + .55, "transform:none;opacity:1"))
+        out.append(f'<path d="{d}" fill="{GOLD_L}" class="f {leaf}" style="transform-origin:{side}"/>')
     return out
 
 
@@ -442,8 +444,8 @@ BUILT = [
     ("Channel Watch", "ABUGO", "Every morning it reads six ad and analytics sources for four brands and asks: what happened, do the sources agree, is anything broken or wasting money?", "The day starts from data the team can trust. A dead tag or runaway spend shows up the same morning.", b_channels),
     ("Competitor Watch", "ABUGO", "Snapshots competitors’ pages every week. A script finds what really changed, and Claude explains only what matters for our brand, with the source linked.", "One dated, checkable record instead of “did you see their pricing?” threads.", b_diff),
     ("Eng Radar", "ABUGO", "Reads the engineering board every week for anything marketing must know before it ships, and asks the PM at most three questions.", "Lead time for launches. “No conversation needed this week” replaces status meetings about nothing.", b_radar),
-    ("Ticketflow", "ABUGO · PRE-PILOT", "Drafts Jira updates and handovers from the evidence work leaves. A gate in code decides what may be posted, never the text it reads.", "A tracker that tells the truth without anyone doing the admin.", b_ticket),
-    ("Second brain", "PERSONAL", "Distills my Claude sessions every night into a searchable knowledge base, with the private tier encrypted on my own key.", "Decisions and lessons outlive the session that made them.", b_brain)]
+    ("Ticketflow", "ABUGO", "Drafts Jira updates and handovers from the evidence work leaves. A gate in code decides what may be posted, never the text it reads.", "A tracker that tells the truth without anyone doing the admin.", b_ticket),
+    ("Abugrow", "ABUGO", "Reads our Google Ads by script and drafts the exact change, with its cost and its reason. A person approves or declines it, and every figure comes from code.", "The advice arrives ready to approve, so it doesn’t end up in one more report.", b_grow)]
 EARLIER = "Earlier, at ROI Hunter: a negotiation sparring partner in Slack for live deals, and a MEDDIC assessor that flags qualification gaps from CRM data before deals stall."
 
 
@@ -474,7 +476,7 @@ def built(name, w, m, cols, ts, bs, lh):
     for s in wrap(EARLIER, "r", bs - 1, w - 2 * m):
         y += lh
         p.add(p.text(s, m, y, bs - 1, "r", MUTED))
-    p.save(name, round(y + m - 8), "Things I've built")
+    p.save(name, round(y + m - 8), "A few of the latest things I've built")
 
 
 # ---------------------------------------------------------------- open source cards
@@ -566,9 +568,9 @@ def card(name, title, body, kind, scene):
 
 if __name__ == "__main__":
     hero("hero", 880, 48, ["I bring AI systems into how", "commercial teams work."], 50, 54,
-         [("So people spend their time where", "only a person adds value.")], 20, 28, 4, (12, 17), 470, 56, 46)
+         [("So people spend their time where", "only a person adds value.")], 20, 28, 4, (12, 17), 628, 52, 62)
     hero("hero-m", 440, 28, ["I bring AI systems", "into how commercial", "teams work."], 39, 45,
-         [("So people spend their time where", ""), ("", "only a person adds value.")], 21, 29, 2, (13, 18), 60, 296, 128)
+         [("So people spend their time where", ""), ("", "only a person adds value.")], 21, 29, 2, (13, 18), 60, 318, 146)
     principles("principles", 880, 44, 2, 22.5, 15, 22.5)
     principles("principles-m", 440, 28, 1, 23.5, 17.5, 26)
     built("built", 880, 44, 2, 24, 15, 22.5)
