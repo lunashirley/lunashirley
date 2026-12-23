@@ -27,6 +27,8 @@ The parts I can share. Both run on your own Claude plan with no API key, and bot
 
 This profile is the short one. Connect your AI to my MCP server and ask how I'd approach your growth problem, or tell it to argue with me :)
 
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/theatre-m-still.webp"><source media="(max-width: 600px)" srcset="assets/theatre-m.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/theatre-still.webp"><img src="assets/theatre.webp" width="100%" alt="A tiny paper theatre at night, with the spires and the castle of Brno behind it. A white clockwork fox rolls in with a plan, a steel fox holds a lantern to it, and a sign drops down: NOPE. After some hammering behind the curtain the white fox returns with a better plan and may pass."></picture>
+
 ```
 claude mcp add --transport http luna-shirley https://mcp.lunashirley.work/mcp
 ```
