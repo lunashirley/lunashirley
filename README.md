@@ -20,7 +20,7 @@ The parts I can share, all MIT-licensed. Po předcích, Glance and cli-mate run 
 
 <a href="https://github.com/lunashirley/rodokmen-matrika"><picture><source media="(max-width: 600px)" srcset="assets/tool-po-predcich-m.svg"><img src="assets/tool-po-predcich.svg" width="100%" alt="Po předcích: tell Claude what your family remembers. It reads the old Czech and Slovak parish registers, saves a clipping of the record behind each ancestor, and turns it all into a private family website and a printed book. Claude Code skill, in Czech."></picture></a>
 
-See the [live demo](https://predci.lunashirley.work/en/). It builds on [Rodokmen](https://github.com/sarsonj/rodokmen-skill) by Jindřich Šaršon.
+See the [live demo](https://predci.lunashirley.work/en/). The skill expands on [Rodokmen](https://github.com/sarsonj/rodokmen-skill) by Jindřich Šaršon.
 
 <a href="https://github.com/lunashirley/on-the-record"><picture><source media="(max-width: 600px)" srcset="assets/tool-on-the-record-m.svg"><img src="assets/tool-on-the-record.svg" width="100%" alt="On The Record: when someone's AI asks about you, let it quote you. A template for your own small MCP server: your words, labelled with their source, and no model inside to make things up."></picture></a>
 
