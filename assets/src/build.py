@@ -7,7 +7,9 @@ CSS keyframes. Every element's base style is its finished state, which is what r
 In the grid panels one shared clock gives each cell its own slot, so only one thing moves at a time."""
 import io
 import re
+from math import cos, pi, sin
 from pathlib import Path
+from random import Random
 
 import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -25,8 +27,14 @@ FILES = {"D": "bodoni-moda-latin-500-normal", "E": "bodoni-moda-latin-600-normal
          "r": "hanken-grotesk-latin-400-normal", "m": "hanken-grotesk-latin-500-normal", "b": "hanken-grotesk-latin-700-normal"}
 
 
+EXT = 10000
+
+
 class Font:
+    """Letters outside the latin subset (the ř in "Po předcích") come from a latin-ext file, their glyph ids shifted by EXT."""
     def __init__(self, name):
+        ext = name.replace("latin", "latin-ext")
+        self.ext = Font(ext) if ext != name and "latin-ext" not in name and (SRC / "fonts" / f"{ext}.woff").exists() else None
         self.name, tt = name, TTFont(SRC / "fonts" / f"{name}.woff")
         tt.flavor = None
         raw = io.BytesIO()
@@ -36,6 +44,11 @@ class Font:
         self.cmap = tt.getBestCmap()
 
     def shape(self, text):
+        if self.ext:
+            runs = re.findall("|".join(f"[{k}]+" for k in self._split(text)), text)
+            if len(runs) > 1:
+                return [(gid + (0 if ord(r[0]) in self.cmap else EXT), adv) for r in runs
+                        for gid, adv in (self if ord(r[0]) in self.cmap else self.ext).shape(r)]
         missing = [c for c in text if ord(c) not in self.cmap]
         assert not missing, f"{self.name} has no {missing}"
         buf = hb.Buffer()
@@ -44,7 +57,13 @@ class Font:
         hb.shape(self.hb, buf, {"kern": True, "liga": False})
         return [(i.codepoint, p.x_advance) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
 
+    def _split(self, text):
+        own = {c for c in text if ord(c) in self.cmap}
+        return [re.escape("".join(sorted(k))) for k in (own, set(text) - own) if k]
+
     def path(self, gid):
+        if gid >= EXT:
+            return self.ext.path(gid - EXT)
         pen = SVGPathPen(self.set, ntos=lambda v: str(round(v)))
         self.set[self.names[gid]].draw(TransformPen(pen, (1, 0, 0, -1, 0, 0)))
         return pen.getCommands()
@@ -569,6 +588,155 @@ def card(name, title, body, kind, scene):
     p.save(name, y + 28, title, 10)
 
 
+# ---------------------------------------------------------------- the two wide open source cards
+
+INK, SHEET, SEPIA = "#16233F", "#F4EEE1", "#E9DCBF"
+FAMILY = ("#A07A33", "#94525C", "#3E63A8", "#2B7F7B")  # one colour per grandparent, as on the family website
+
+
+def arc(cx, cy, r0, r1, a0, a1):
+    """Ring segment of a half fan; angles run from 0 (left) to 1 (right)."""
+    def pt(r, a):
+        return f"{cx - r * cos(pi * a):.1f} {cy - r * sin(pi * a):.1f}"
+    return f"M{pt(r0, a0)}L{pt(r1, a0)}A{r1} {r1} 0 0 1 {pt(r1, a1)}L{pt(r0, a1)}A{r0} {r0} 0 0 0 {pt(r0, a0)}Z"
+
+
+def scribble(x, y, w, seed):
+    """Words in old handwriting: slanted strokes and loops, never real letters."""
+    letters = {"n": (4.6, "c1.2 -2 1.8 -4.6 2.6 -4.6c.9 0 -.6 4.4 .4 4.6c.6 .1 1.2 -.4 1.6 0"), "e": (4, "c2.6 -.6 3.8 -4.4 2.2 -4.6c-1.8 0 -2 4.6 0 4.6c.8 0 1.4 -.4 1.8 0"),
+               "l": (4, "c3 -2.4 5.6 -11 3.6 -11.4c-1.8 0 -3.6 11.2 -1.6 11.4c.8 0 1.4 -.4 2 0"), "g": (4.4, "c1 -4.6 3.6 -5 3.8 -3.8c0 2 -2.6 8.6 -4.2 8.2c-1.4 -.8 2.4 -4 4.8 -4.4")}
+    rnd, d, cur = Random(seed), "", x
+    while cur < x + w - 8:
+        word = rnd.choice(("lnen", "nel", "gnne", "enl", "nnelen", "lenng", "nen"))
+        d += f"M{cur:.1f} {y:.1f}"
+        for ch in word:
+            if cur > x + w - 4:
+                break
+            d += letters[ch][1]
+            cur += letters[ch][0]
+        cur += 5
+    return stroke(d, "#4A3420", .9, 'opacity=".85"')
+
+
+def scene_fan(p, cx, cy, rings, r_you, x0, x1, bottom):
+    """Each record read in the register at the bottom lights one more generation of the fan above it."""
+    out = [f'<path d="M{x0} {cy + 1}H{x1}V{bottom}H{x0}Z" fill="{SEPIA}"/>', rect(x0, cy + 1, x1 - x0, 1.5, "#B79A63")]
+    room = x1 - x0 - 36
+    col = [x0 + 18 + room * k for k in (0, .13, .42, .74)]
+    for c in col[1:]:
+        out.append(rect(round(c - 9, 1), cy + 2, .8, bottom - cy - 2, "#B79A63", 'opacity=".6"'))
+    lh = (bottom - cy - 6) / 2
+    spots = []
+    for row in range(2):
+        y = cy + lh * (row + 1) - 7
+        for c in range(4):
+            wd = (col + [x1 - 9])[c + 1] - col[c] - 20
+            if c:
+                spots.append((col[c], y, wd))
+            out.append(scribble(col[c], y, wd if c else 10, row * 7 + c))
+        if row == 0:
+            out.append(rect(x0, round(cy + lh + 1, 1), x1 - x0, .8, "#B79A63", 'opacity=".6"'))
+    reads = (spots[0], spots[2], spots[4], spots[5])
+    starts = (.5, 2.3, 4.1, 5.9)
+    r0 = r_you
+    for i, (r1, start, (sx, sy, wd)) in enumerate(zip(rings, starts, reads)):
+        mark = p.cycle((start, "transform:scaleX(0);opacity:1"), (start + .6, "transform:scaleX(1);opacity:1"), (start + 1.5, "transform:scaleX(1);opacity:1"),
+                       (start + 1.8, "transform:scaleX(1);opacity:0"))
+        out.insert(2, rect(sx - 4, sy - 15, wd + 8, 20, "#D9A93F", f'opacity="0" class="f l {mark}"'))
+        n = 2 ** (i + 1)
+        out.append(f'<path d="{arc(cx, cy, r0 + 1.5, r1, 0, 1)}" fill="{PAPER}" fill-opacity=".05" stroke="{RULE}"/>')
+        for wave in range(4):  # quarters light up left to right
+            seg = [k for k in range(n) if k * 4 // n == wave]
+            if not seg:
+                continue
+            a = start + .7 + wave * .14
+            lit = p.cycle((0, ON), (.3, OFF), (a, OFF), (a + .3, ON))
+            shapes = "".join(f'<path d="{arc(cx, cy, r0 + 1.5, r1, k / n, (k + 1) / n)}" fill="{FAMILY[k * 4 // n]}" '
+                             f'fill-opacity="{1 - i * .13 - (k % 2) * .1:.2f}" stroke="{BG}" stroke-width="1.6"/>' for k in seg)
+            out.append(g(lit, shapes))
+        r0 = r1
+    out.append(f'<path d="M{cx - r_you} {cy}A{r_you} {r_you} 0 0 1 {cx + r_you} {cy}Z" fill="{SHEET}"/>')
+    out.append(p.text("You", cx, cy - r_you * .3, r_you * .42, "E", INK, "middle"))
+    return out
+
+
+def lines(p, items, x, y, size, lh, font, fill):
+    for s in items:
+        y += lh
+        p.add(p.text(s, x, y, size, font, fill))
+    return y
+
+
+def footer(p, x, y, kind, size):
+    p.add(p.text(kind, x, y, size, "m", GOLD_L, ls=.12))
+    p.add(stroke(f"M{x + width(kind, 'm', size, .12) + 8:.1f} {y - .5:.1f}l8 -8m-6 0h6v6", GOLD_L, 1.4))
+
+
+PREDCI = ("Po předcích", "Tell Claude what your family remembers. It reads the old Czech and Slovak parish registers, saves a clipping of the record behind each ancestor, "
+          "and turns it all into a private family website and a printed book.", "CLAUDE CODE SKILL · IN CZECH")
+RECORD = ("On The Record", "When someone’s AI asks about you, let it quote you. A template for your own small MCP server: your words, labelled with their source, and no model inside "
+          "to make things up.", "MCP SERVER TEMPLATE")
+ASKED = "Would Robin hire more drivers?"
+QUOTE = "Not yet. Follow one order back from the customer and find where it sits still."
+
+
+def ancestors(name, w, m):
+    title, body, kind = PREDCI
+    p = Panel(w, 12)
+    if w > 600:
+        h, x0 = 340, 440
+        p.add(f'<clipPath id="s"><rect x="{x0}" y="1" width="{w - x0 - 1}" height="{h - 2}"/></clipPath>', '<g clip-path="url(#s)">',
+              *scene_fan(p, (x0 + w) / 2, 272, (84, 126, 167, 204), 42, x0, w, h), "</g>")
+        p.add(p.text(title, m, 90, 44, "E", PAPER))
+        lines(p, wrap(body, "r", 16.5, x0 - m - 40), m, 104, 16.5, 25, "r", BODY)
+        footer(p, m, h - 40, kind, 12.5)
+    else:
+        sh = 262
+        p.add(f'<clipPath id="s"><rect x="1" y="1" width="{w - 2}" height="{sh - 1}"/></clipPath>', '<g clip-path="url(#s)">',
+              *scene_fan(p, w / 2, 202, (74, 110, 146, 180), 36, 0, w, sh), "</g>")
+        p.add(p.text(title, m, sh + 56, 40, "E", PAPER))
+        y = lines(p, wrap(body, "r", 17.5, w - 2 * m), m, sh + 68, 17.5, 26, "r", BODY)
+        footer(p, m, y + 40, kind, 13)
+        h = y + 68
+    p.save(name, h, title, 0 if w > 600 else 10)
+
+
+def scene_quote(p, x, y, room, size):
+    """A question, then the answer in the person's own words, then its label."""
+    ask = p.cycle((0, ON), (.3, OFF), (.6, OFF), (.9, ON))
+    out = [g(ask, p.text("SOMEONE ASKS THEIR AI", x, y, 11, "m", MUTED, ls=.12), p.text(ASKED, x, y + 24, size - 3, "r", BODY))]
+    yy = y + 38
+    for i, s in enumerate(wrap(QUOTE, "I", size + 4, room - 20)):
+        yy += (size + 4) * 1.35
+        a = 1.8 + i * .7
+        say = p.cycle((0, "opacity:1;transform:none"), (.3, "opacity:0;transform:none"), (.31, "opacity:0;transform:translateY(6px)"),
+                      (a, "opacity:0;transform:translateY(6px)"), (a + .5, "opacity:1;transform:none"))
+        out.append(g(say, p.text(s, x + 18, yy, size + 4, "I", PAPER)))
+    bar = p.cycle((0, "transform:none"), (.3, "transform:scaleY(0)"), (1.5, "transform:scaleY(0)"), (3.9, "transform:none"))
+    out.append(rect(x, y + 45, 2.5, round(yy - y - 39, 1), GOLD, f'class="f t {bar}"'))
+    tag = p.cycle((0, ON), (.3, OFF), (4.3, OFF), (4.7, ON))
+    out.append(g(tag, p.text("ROBIN · VERBATIM · WRITTEN ANSWER", x + 18, yy + 30, 11, "m", GOLD_L, ls=.12)))
+    return out, yy + 30
+
+
+def record(name, w, m):
+    title, body, kind = RECORD
+    p = Panel(w, 11)
+    if w > 600:
+        h, x0 = 260, 476
+        p.add(p.text(title, m, 76, 32, "E", PAPER))
+        lines(p, wrap(body, "r", 15.5, x0 - m - 56), m, 90, 15.5, 23.5, "r", BODY)
+        footer(p, m, h - 34, kind, 12)
+        p.add(rect(x0 - 28, 40, 1, h - 80, RULE), *scene_quote(p, x0 + 4, 64, w - x0 - m, 18)[0])
+    else:
+        scene, y = scene_quote(p, m, 48, w - 2 * m, 20)
+        p.add(*scene, rect(0, y + 28, w, 1, EDGE), p.text(title, m, y + 80, 34, "E", PAPER))
+        y = lines(p, wrap(body, "r", 17.5, w - 2 * m), m, y + 91, 17.5, 26, "r", BODY)
+        footer(p, m, y + 40, kind, 13)
+        h = y + 68
+    p.save(name, h, title, 0 if w > 600 else 10)
+
+
 if __name__ == "__main__":
     hero("hero", 880, 48, ["I bring AI systems into how", "commercial teams work."], 42, 46,
          [("So people spend their time where", "only a person adds value.")], 18, 26, 4, (12, 17), 470, 56, 64)
@@ -578,5 +746,9 @@ if __name__ == "__main__":
     principles("principles-m", 440, 28, 1, 23.5, 17.5, 26)
     built("built", 880, 44, 2, 24, 15, 22.5)
     built("built-m", 440, 28, 1, 27, 17.5, 26)
+    ancestors("tool-po-predcich", 880, 44)
+    ancestors("tool-po-predcich-m", 440, 28)
+    record("tool-on-the-record", 880, 44)
+    record("tool-on-the-record-m", 440, 28)
     card("tool-glance", "Glance", "Right-drag over any part of a web page to ask Claude about it: explain it, fill a form with Undo, copy a table, or send a note to Claude Code.", "CHROME + EDGE EXTENSION", scene_glance)
     card("tool-cli-mate", "cli-mate", "A pixel-art office beside your Claude Code chat, with your subagents at their desks and a plain-language log of what is happening.", "CLAUDE CODE PLUGIN", scene_office)
